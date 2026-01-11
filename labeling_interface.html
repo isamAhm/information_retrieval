@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amharic Memes Labeling Interface</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎭 Amharic Memes Labeling</h1>
+            <p class="subtitle">Label memes with sentiment analysis</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-info">
+                <span class="progress-text">Progress</span>
+                <span class="progress-count"><span id="labeledCount">0</span> / <span id="totalCount">0</span></span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-percentage" id="progressPercentage">0%</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Meme Display -->
+            <div class="meme-display" id="memeDisplay">
+                <div class="meme-id">ID: <span id="currentId">-</span></div>
+                <div class="meme-image-container">
+                    <img id="memeImage" src="" alt="Meme" class="meme-image">
+                    <div class="no-meme" id="noMeme">
+                        <div class="no-meme-icon">📁</div>
+                        <p>No memes loaded</p>
+                        <p class="hint">Add images to the 'memes' folder and click "Load Memes"</p>
+                    </div>
+                </div>
+                <div class="meme-text-section">
+                    <label for="memeText" class="text-label">Meme Text (Amharic)</label>
+                    <textarea 
+                        id="memeText" 
+                        class="meme-text-input" 
+                        placeholder="Enter or paste the Amharic text from the meme..."
+                        rows="4"
+                    ></textarea>
+                </div>
+            </div>
+
+            <!-- Sentiment Selection -->
+            <div class="sentiment-section">
+                <h2 class="section-title">Select Sentiment</h2>
+                <div class="sentiment-buttons">
+                    <button class="sentiment-btn positive" data-sentiment="Positive">
+                        <span class="emoji">😊</span>
+                        <span class="label">Positive</span>
+                    </button>
+                    <button class="sentiment-btn neutral" data-sentiment="Neutral">
+                        <span class="emoji">😐</span>
+                        <span class="label">Neutral</span>
+                    </button>
+                    <button class="sentiment-btn negative" data-sentiment="Negative">
+                        <span class="emoji">😞</span>
+                        <span class="label">Negative</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="navigation">
+                <button class="nav-btn secondary" id="prevBtn">
+                    <span>← Previous</span>
+                </button>
+                <button class="nav-btn secondary" id="skipBtn">
+                    <span>Skip →</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="statistics">
+            <h3 class="stats-title">Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-card positive-card">
+                    <div class="stat-value" id="positiveCount">0</div>
+                    <div class="stat-label">Positive</div>
+                </div>
+                <div class="stat-card neutral-card">
+                    <div class="stat-value" id="neutralCount">0</div>
+                    <div class="stat-label">Neutral</div>
+                </div>
+                <div class="stat-card negative-card">
+                    <div class="stat-value" id="negativeCount">0</div>
+                    <div class="stat-label">Negative</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+            <button class="action-btn secondary" id="loadBtn">
+                <span>📂 Load Memes</span>
+            </button>
+            <button class="action-btn secondary" id="importBtn">
+                <span>📥 Import CSV</span>
+            </button>
+            <button class="action-btn primary" id="exportBtn">
+                <span>💾 Export CSV</span>
+            </button>
+        </div>
+
+        <!-- Hidden file inputs -->
+        <input type="file" id="imageInput" multiple accept="image/*" style="display: none;">
+        <input type="file" id="csvInput" accept=".csv" style="display: none;">
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
